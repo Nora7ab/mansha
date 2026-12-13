@@ -10,8 +10,6 @@
   href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Marhey:wght@500;600;700&display=swap"
   rel="stylesheet"
 />
-<!-- مكتبة html2canvas لالتقاط البطاقة كصورة PNG بدقة مذهلة -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <style>
 :root {
   --bg-top: #fcfefd;
@@ -526,6 +524,8 @@ body {
   font-family: var(--font-main) !important;
   direction: rtl;
   overflow: hidden;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
 }
 
 .snap-appreciation-card::before {
@@ -612,7 +612,7 @@ body {
   line-height: 1.5;
 }
 
-/* زر الحفظ كصورة PNG */
+/* زر الطباعة / حفظ PDF */
 .card-action-wrap {
   margin-top: 15px;
   text-align: center;
@@ -630,6 +630,7 @@ body {
   font-weight: 700;
   box-shadow: 0 6px 16px rgba(150, 178, 218, 0.22);
   transition: transform 0.16s ease;
+  cursor: pointer;
 }
 .download-card-btn:hover {
   transform: translateY(-2px);
@@ -845,6 +846,49 @@ footer {
   transform: translateX(-50%) translateY(0);
 }
 
+/* إعدادات الطباعة وحفظ PDF */
+@media print {
+  body {
+    background: #ffffff !important;
+    padding: 0 !important;
+  }
+  .glow-bg,
+  .top-header,
+  .hero-card,
+  .feature-stack,
+  .form-container,
+  .garden-canvas,
+  .page-bottom-block,
+  .modal-overlay,
+  .toast-alert,
+  #cardsListSection .form-header-box,
+  .card-action-wrap {
+    display: none !important;
+  }
+  .app-wrapper,
+  .all-cards-section,
+  .cards-scroll-wrapper,
+  .cards-grid-container {
+    display: block !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: #ffffff !important;
+    border: none !important;
+    box-shadow: none !important;
+  }
+  .card-wrapper.hide-for-print {
+    display: none !important;
+  }
+  .snap-appreciation-card {
+    margin: 24px auto !important;
+    box-shadow: none !important;
+    break-inside: avoid;
+    page-break-inside: avoid;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brand-name,
   .hero-card::after,
@@ -974,8 +1018,8 @@ footer {
       <div class="input-group">
         <label for="outputType">نوع المشاركة والوجهة المستهدفة:</label>
         <select id="outputType" required>
-          <option value="garden">🌸 رسالة تفاعلية تُزهر في حديقة العطاء</option>
-          <option value="card">🏆 بطاقة تقدير رسمية معتمدة (تحفظ في المعرض)</option>
+          <option value="garden"> رسالة تفاعلية تُزهر في حديقة العطاء</option>
+          <option value="card"> بطاقة تقدير رسمية معتمدة (تحفظ في المعرض)</option>
         </select>
       </div>
 
@@ -995,16 +1039,16 @@ footer {
       </div>
 
       <div class="input-group">
-        <label for="receiverName">3. اسم الشخص أو الجهة المستحقة للتقدير</label>
+        <label for="receiverName">3. إسم الشخص أو الجهة المستحقة للتقدير</label>
         <input id="receiverName" placeholder="مثال: المعلمة الفاضلة" required>
       </div>
 
       <div class="input-group">
         <label for="messageText">4. مداد الكلمات ومشاعر التقدير</label>
-        <textarea id="messageText" placeholder="اكتب عبارات الشكر والتقدير هنا..." maxlength="350" required></textarea>
+        <textarea id="messageText" placeholder="أكتبي عبارات الشكر والتقدير هنا..." maxlength="350" required></textarea>
       </div>
 
-      <button class="action-btn" type="submit">انثري عبير شكرك في الحديقة </button>
+      <button class="action-btn" type="submit">أنثري عبير شكرك في الحديقة</button>
     </form>
   </section>
 
@@ -1221,6 +1265,8 @@ function renderAllCardsGrid() {
   cardItems.forEach((item) => {
     const index = gardenCards.indexOf(item);
     const cardWrapper = document.createElement("div");
+    cardWrapper.className = "card-wrapper";
+    cardWrapper.id = "cardWrapper-" + index;
 
     const cardEl = document.createElement("div");
     cardEl.className = "snap-appreciation-card";
@@ -1241,12 +1287,34 @@ function renderAllCardsGrid() {
 
     const actionDiv = document.createElement("div");
     actionDiv.className = "card-action-wrap";
-    actionDiv.innerHTML = `<button type="button" class="download-card-btn" onclick="downloadSnapImage(${index})">حفظ البطاقة كصورة PNG 🖼️</button>`;
+    actionDiv.innerHTML = `<button type="button" class="download-card-btn" onclick="printCardPdf(${index})">طباعة / حفظ PDF 🖨️</button>`;
 
     cardWrapper.appendChild(cardEl);
     cardWrapper.appendChild(actionDiv);
     cardsGridContainer.appendChild(cardWrapper);
   });
+}
+
+/* فتح نافذة الطباعة / حفظ PDF للبطاقة المحددة */
+function printCardPdf(index) {
+  playSound('click');
+  const targetWrapper = document.getElementById("cardWrapper-" + index);
+  if (!targetWrapper) return;
+
+  const allWrappers = document.querySelectorAll(".card-wrapper");
+  allWrappers.forEach(w => {
+    if (w !== targetWrapper) {
+      w.classList.add("hide-for-print");
+    } else {
+      w.classList.remove("hide-for-print");
+    }
+  });
+
+  window.print();
+
+  setTimeout(() => {
+    allWrappers.forEach(w => w.classList.remove("hide-for-print"));
+  }, 500);
 }
 
 function filterFlowers(category, btnElement) {
@@ -1263,37 +1331,6 @@ function openMessageModal(index) {
   document.getElementById("modalMessageBody").textContent = "\"" + data.message + "\"";
   document.getElementById("modalSenderFooter").textContent = "المُهْدي: " + data.sender + " (" + data.category + ")";
   document.getElementById("messageModal").classList.add("active");
-}
-
-/* تنزيل البطاقة مباشرة كصورة PNG على الجوال */
-async function downloadSnapImage(index) {
-  playSound('click');
-  const cardNode = document.getElementById("snapCardElement-" + index);
-  if (!cardNode) return;
-
-  showToast("جاري تحميل البطاقة كصورة PNG...");
-
-  try {
-    await document.fonts.ready;
-
-    const canvas = await html2canvas(cardNode, {
-      scale: 3,
-      useCORS: true,
-      logging: false,
-      backgroundColor: '#ffffff'
-    });
-
-    const imageURL = canvas.toDataURL('image/png');
-    const downloadLink = document.createElement('a');
-    downloadLink.href = imageURL;
-    downloadLink.download = `بطاقة_تقدير_${gardenCards[index].receiver.replace(/\s+/g, '_')}.png`;
-    document.body.appendChild(downloadLink);
-    downloadLink.click();
-    document.body.removeChild(downloadLink);
-    showToast("تم حفظ البطاقة كصورة PNG بنجاح!");
-  } catch (error) {
-    showToast("حدث خطأ أثناء الحفظ، يرجى المحاولة لاحقاً.");
-  }
 }
 
 function closeModal() {

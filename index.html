@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<title>تستاهلون - منصة مدرسية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link
+  href="https://fonts.googleapis.com/css2?family=Aref+Ruqaa+Ink:wght@400;700&family=Cairo:wght@400;500;600;700;800&family=Marhey:wght@500;600;700&display=swap"
+  rel="stylesheet"
+/>
+<!-- مكتبة html2canvas لالتقاط البطاقة كصورة PNG بدقة مذهلة -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<style>
+:root {
+  --bg-top: #fcfefd;
+  --bg-mid: #f3faf7;
+  --card-bg: rgba(255, 255, 255, 0.95);
+  --text-main: #11141b;
+  --text-muted: #596070;
+  --text-soft: #6b7280;
+  --border-light: rgba(255, 255, 255, 0.96);
+  --shadow-main: 0 18px 40px rgba(35, 75, 65, 0.05);
+  --shadow-sub: 0 10px 24px rgba(35, 75, 65, 0.035);
+  --gold-grad: linear-gradient(90deg, #e5d8b8 0%, #f6d999 55%, #f2cf84 100%);
+  --blue-grad: linear-gradient(90deg, #f3d796 0%, #e4ebf6 52%, #d2e2f7 100%);
+  --stat-blue: #eaf2fb;
+  --stat-peach: #fbf2df;
+  --num-tint: #f5dfb2;
+  --blue-primary: #154273;
+  --blue-secondary: #286fa4;
+  --sky-accent: #5bc0be;
+  --border-lux: #d5e3f0;
+  --font-main: "Cairo", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-display: "Marhey", "Cairo", sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  font-family: var(--font-main);
+  color: var(--text-main);
+  min-height: 100dvh;
+  background:
+    radial-gradient(circle at 88% 8%, rgba(214, 243, 233, 0.72) 0%, transparent 44%),
+    radial-gradient(circle at 14% 14%, rgba(255, 248, 224, 0.85) 0%, transparent 42%),
+    radial-gradient(circle at 75% 78%, rgba(226, 238, 252, 0.65) 0%, transparent 48%),
+    radial-gradient(circle at 18% 72%, rgba(223, 246, 237, 0.65) 0%, transparent 45%),
+    linear-gradient(180deg, var(--bg-top) 0%, var(--bg-mid) 54%, #fffdf5 100%);
+  padding: max(18px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(28px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex;
+  justify-content: center;
+  overflow-x: hidden;
+  transition: background 1.2s ease;
+}
+
+.glow-bg {
+  position: fixed;
+  width: 340px;
+  height: 340px;
+  border-radius: 50%;
+  filter: blur(115px);
+  opacity: 0.36;
+  z-index: -1;
+  pointer-events: none;
+  transition: background 1.5s ease;
+}
+.glow-bg.a { background: #d6f3e9; top: 5%; right: -90px; }
+.glow-bg.b { background: #fff3cf; bottom: 5%; left: -90px; }
+
+.app-wrapper {
+  width: 100%;
+  max-width: 780px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+/* الشريط العلوي: تستاهلون في اليمين ومنصة مدرسية في اليسار */
+.top-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  direction: ltr;
+  padding: 4px 2px;
+}
+
+.school-badge {
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(255, 255, 255, 0.96);
+  color: #4c5362;
+  font-size: clamp(12px, 3.2vw, 13.5px);
+  font-weight: 600;
+  padding: 7px 15px;
+  border-radius: 999px;
+  box-shadow: 0 4px 12px rgba(25, 40, 70, 0.03);
+  backdrop-filter: blur(8px);
+  white-space: nowrap;
+}
+
+.brand-logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  direction: rtl;
+  text-decoration: none;
+}
+
+.brand-name {
+  font-family: var(--font-display);
+  font-size: clamp(24px, 6.2vw, 31px);
+  font-weight: 700;
+  letter-spacing: -0.2px;
+  background: linear-gradient(90deg, #5d89c4 0%, #9b8f82 48%, #d7b26d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  line-height: 1.2;
+  animation: brandFloat 4s ease-in-out infinite alternate;
+}
+
+@keyframes brandFloat {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-2px) scale(1.015); }
+}
+
+/* البطاقة الرئيسية مع حركة شعاع نور مبتكرة */
+.hero-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 32px;
+  padding: clamp(22px, 5vw, 30px) clamp(20px, 5vw, 28px);
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(12px);
+}
+
+.hero-card::after {
+  content: "";
+  position: absolute;
+  top: -30%;
+  left: -60%;
+  width: 45%;
+  height: 160%;
+  background: linear-gradient(115deg, transparent 0%, rgba(255, 252, 204, 0.45) 50%, transparent 100%);
+  transform: skewX(-18deg);
+  animation: sunbeamSweep 7.5s ease-in-out infinite;
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes sunbeamSweep {
+  0% { left: -60%; opacity: 0; }
+  25% { opacity: 0.9; }
+  55% { left: 120%; opacity: 0; }
+  100% { left: 120%; opacity: 0; }
+}
+
+.pill-row {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 14px;
+  position: relative;
+  z-index: 1;
+}
+
+.flower-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  background: #f2f9f5;
+  border: 1px solid #dfeee6;
+  color: #425449;
+  font-size: 12.5px;
+  font-weight: 700;
+  padding: 6px 15px;
+  border-radius: 999px;
+  animation: pillPulse 3.6s ease-in-out infinite;
+}
+
+@keyframes pillPulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(106, 153, 78, 0.16); }
+  50% { box-shadow: 0 0 0 6px rgba(106, 153, 78, 0); }
+}
+
+.hero-title {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-display);
+  font-size: clamp(23px, 5.8vw, 34px);
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--text-main);
+  margin-bottom: 14px;
+  animation: bloomReveal 0.8s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-highlight {
+  display: inline-block;
+  background: linear-gradient(180deg, transparent 58%, rgba(246, 217, 153, 0.55) 58%);
+  padding: 0 4px;
+  border-radius: 6px;
+}
+
+.hero-subtitle {
+  position: relative;
+  z-index: 1;
+  font-family: var(--font-main);
+  font-size: clamp(14px, 3.8vw, 15.5px);
+  font-weight: 500;
+  line-height: 1.9;
+  color: var(--text-muted);
+  margin-bottom: 22px;
+  animation: bloomReveal 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes bloomReveal {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  cursor: pointer;
+  font-family: var(--font-main);
+  font-size: 14.5px;
+  font-weight: 700;
+  border-radius: 16px;
+  padding: 13px 22px;
+  transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.2s ease, filter 0.2s ease;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  text-decoration: none;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+}
+
+.btn:active {
+  transform: translateY(0);
+}
+
+/* الإحصائيات الثلاث */
+.stats-grid {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 11px;
+}
+
+.stat-box {
+  border-radius: 22px;
+  padding: 16px 8px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  transition: transform 0.22s ease;
+}
+
+.stat-box:hover {
+  transform: translateY(-2px);
+}
+
+.stat-box.blue {
+  background: var(--stat-blue);
+}
+
+.stat-box.peach {
+  background: var(--stat-peach);
+}
+
+.stat-number {
+  font-size: clamp(20px, 5vw, 24px);
+  font-weight: 800;
+  line-height: 1.25;
+  color: var(--text-main);
+}
+
+.stat-label {
+  font-size: clamp(11.5px, 3.2vw, 13px);
+  font-weight: 600;
+  color: var(--text-soft);
+}
+
+/* البطاقات المتتالية للبوابات الثلاث */
+.feature-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.feature-card {
+  position: relative;
+  overflow: hidden;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 28px;
+  padding: 24px clamp(20px, 4.5vw, 26px) 22px;
+  box-shadow: var(--shadow-sub);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.24s ease;
+}
+
+.feature-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 16px 32px rgba(31, 45, 75, 0.08);
+}
+
+.step-watermark {
+  position: absolute;
+  top: 10px;
+  right: 22px;
+  font-family: var(--font-display);
+  font-size: 36px;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--num-tint);
+  letter-spacing: -1px;
+  user-select: none;
+  pointer-events: none;
+}
+
+.feature-content {
+  position: relative;
+  z-index: 1;
+  padding-top: 28px;
+}
+
+.feature-title {
+  font-family: var(--font-display);
+  font-size: clamp(18px, 4.6vw, 21px);
+  font-weight: 700;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  line-height: 1.4;
+}
+
+.feature-desc {
+  font-size: clamp(13.5px, 3.7vw, 14.5px);
+  font-weight: 500;
+  color: var(--text-muted);
+  line-height: 1.72;
+  margin-bottom: 20px;
+}
+
+.btn-feature-blue {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  background: var(--blue-grad);
+  color: #161922;
+  border-radius: 16px;
+  padding: 13px 18px;
+  font-size: 14.5px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(150, 178, 218, 0.18);
+}
+
+/* نموذج الإرسال */
+.form-container {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 30px;
+  padding: clamp(20px, 4.8vw, 28px);
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(12px);
+  display: none;
+}
+.form-container.active-panel {
+  display: block;
+  animation: panelFadeIn 0.25s ease;
+}
+
+@keyframes panelFadeIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.form-header-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  background: var(--stat-blue);
+  border-radius: 20px;
+  padding: 15px 18px;
+  margin-bottom: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+.form-header-box h2 {
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-size: clamp(17px, 4.3vw, 19.5px);
+  font-weight: 700;
+}
+.close-panel-btn {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  color: #1c202a;
+  padding: 7px 14px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  font-weight: 700;
+}
+
+.input-group {
+  margin-bottom: 16px;
+  text-align: right;
+  background: rgba(245, 247, 250, 0.88);
+  padding: 15px 16px;
+  border-radius: 18px;
+  border: 1px solid rgba(255, 255, 255, 0.9);
+}
+.input-group label {
+  display: block;
+  margin-bottom: 7px;
+  font-weight: 700;
+  font-size: 14px;
+  color: var(--text-main);
+}
+.input-group input,
+.input-group select,
+.input-group textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1px solid #dfe5ee;
+  border-radius: 14px;
+  font-family: var(--font-main);
+  font-size: 14.5px;
+  outline: none;
+  background: #ffffff;
+  color: var(--text-main);
+}
+.input-group textarea {
+  min-height: 110px;
+  resize: vertical;
+}
+
+.action-btn {
+  border: none;
+  padding: 15px 24px;
+  border-radius: 16px;
+  font-family: var(--font-main);
+  font-size: 15px;
+  font-weight: 800;
+  background: var(--gold-grad);
+  color: #161922;
+  box-shadow: 0 8px 20px rgba(228, 194, 122, 0.28);
+  width: 100%;
+  transition: transform 0.16s ease, box-shadow 0.16s ease;
+}
+.action-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* معرض بطاقات التقدير */
+.all-cards-section {
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 30px;
+  padding: clamp(20px, 4.8vw, 28px);
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(12px);
+  display: none;
+}
+.all-cards-section.active-section {
+  display: block;
+  animation: panelFadeIn 0.25s ease;
+}
+
+.cards-scroll-wrapper {
+  max-height: 700px;
+  overflow-y: auto;
+  padding: 10px 4px;
+  margin-top: 12px;
+  scrollbar-width: thin;
+  scrollbar-color: #9aa3b2 #f3f4f7;
+}
+.cards-grid-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+  gap: 24px;
+}
+
+/* تصميم الكارد الفاخر */
+.snap-appreciation-card {
+  width: 100%;
+  max-width: 360px;
+  aspect-ratio: 9 / 16;
+  margin: 0 auto;
+  background: #ffffff !important;
+  color: #1a2b3c !important;
+  border: 3px solid #d5e3f0;
+  border-radius: 36px;
+  padding: 32px 24px;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.06);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  text-align: right;
+  font-family: var(--font-main) !important;
+  direction: rtl;
+  overflow: hidden;
+}
+
+.snap-appreciation-card::before {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border: 1.5px dashed #b8d0e5;
+  border-radius: 26px;
+  pointer-events: none;
+  opacity: 0.6;
+}
+
+.snap-card-header {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  border-bottom: 2px solid #f0f7ff;
+  padding-bottom: 14px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 1;
+}
+
+.card-clean-green-title {
+  display: inline-block !important;
+  font-family: var(--font-main) !important;
+  font-size: 20px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0 !important;
+  line-height: 1.5 !important;
+  color: #154273 !important;
+  white-space: nowrap !important;
+}
+
+.snap-body-content {
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  position: relative;
+  z-index: 1;
+}
+
+.snap-recipient {
+  font-size: 18.5px;
+  color: #286fa4 !important;
+  font-weight: 700;
+  margin-bottom: 14px;
+  line-height: 1.5;
+}
+
+.snap-message {
+  font-size: 14px;
+  color: #1a2b3c !important;
+  line-height: 2.1;
+  background: #f7fbff !important;
+  padding: 18px;
+  border-radius: 20px;
+  border: 1px solid #d5e3f0;
+  margin-bottom: 14px;
+  font-weight: 500;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.02);
+}
+
+.snap-card-footer {
+  border-top: 2px solid #f0f7ff;
+  padding-top: 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  position: relative;
+  z-index: 1;
+}
+.snap-sender {
+  font-size: 13px;
+  color: #5bc0be !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+.snap-manager {
+  font-size: 13.5px;
+  color: #154273 !important;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* زر الحفظ كصورة PNG */
+.card-action-wrap {
+  margin-top: 15px;
+  text-align: center;
+}
+.download-card-btn {
+  width: 100%;
+  max-width: 360px;
+  background: var(--blue-grad);
+  color: #161922;
+  border: none;
+  padding: 12px;
+  border-radius: 16px;
+  font-family: var(--font-main);
+  font-size: 14px;
+  font-weight: 700;
+  box-shadow: 0 6px 16px rgba(150, 178, 218, 0.22);
+  transition: transform 0.16s ease;
+}
+.download-card-btn:hover {
+  transform: translateY(-2px);
+}
+
+/* حديقة العطاء المزهرة التفاعلية */
+.garden-canvas {
+  position: relative;
+  width: 100%;
+  min-height: 490px;
+  border-radius: 30px;
+  overflow: hidden;
+  background: linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(242, 250, 246, 0.92) 55%, rgba(255, 251, 235, 0.9) 100%);
+  border: 1.5px solid var(--border-light);
+  box-shadow: var(--shadow-main);
+  backdrop-filter: blur(12px);
+  display: none;
+}
+.garden-canvas.active-garden {
+  display: block;
+  animation: panelFadeIn 0.25s ease;
+}
+
+.garden-heading {
+  text-align: center;
+  padding: 24px 16px 4px;
+  font-family: var(--font-display);
+  color: var(--text-main);
+  font-size: clamp(15.5px, 4vw, 19px);
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.filter-wrapper {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  padding: 14px 16px;
+}
+.filter-tab {
+  background: rgba(255, 255, 255, 0.9);
+  border: 1px solid #e2e8f0;
+  padding: 7px 15px;
+  border-radius: 999px;
+  font-family: var(--font-main);
+  font-size: 12.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  transition: 0.2s;
+}
+.filter-tab.active,
+.filter-tab:hover {
+  background: var(--gold-grad);
+  color: #161922;
+  border-color: #e5d8b8;
+}
+
+.flowers-area {
+  position: relative;
+  min-height: 365px;
+}
+
+.garden-flower-item {
+  position: absolute;
+  background: transparent;
+  border: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: plantFloat 3.5s ease-in-out infinite;
+  padding: 5px;
+  max-width: 145px;
+}
+.whatsapp-clean-icon {
+  font-size: clamp(28px, 6.5vw, 32px);
+  line-height: 1;
+  filter: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.1));
+  transition: transform 0.2s ease;
+}
+.garden-flower-item:hover .whatsapp-clean-icon {
+  transform: scale(1.28) rotate(-4deg);
+}
+.receiver-badge-name {
+  display: block;
+  font-size: 11px;
+  color: var(--text-main);
+  white-space: nowrap;
+  max-width: 135px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  background: rgba(255, 255, 255, 0.96);
+  padding: 3px 10px;
+  border-radius: 12px;
+  margin-top: 4px;
+  font-weight: 700;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e2e8f0;
+}
+@keyframes plantFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+/* نافذة عرض الرسالة المنفردة من الحديقة */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(17, 20, 27, 0.36);
+  z-index: 200;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  backdrop-filter: blur(5px);
+}
+.modal-overlay.active {
+  display: flex;
+}
+.modal-box {
+  background: rgba(255, 255, 255, 0.98);
+  border: 1.5px solid var(--border-light);
+  width: 100%;
+  max-width: 460px;
+  padding: 32px 24px;
+  border-radius: 30px;
+  text-align: center;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, 0.12);
+  position: relative;
+  color: var(--text-main);
+}
+.close-modal-btn {
+  position: absolute;
+  left: 20px;
+  top: 15px;
+  background: none;
+  border: none;
+  font-size: 24px;
+  color: var(--text-muted);
+}
+
+/* تذييل الصفحة: التوقيع والحقوق مرتبان في الأسفل */
+.page-bottom-block {
+  margin-top: 8px;
+  background: var(--card-bg);
+  border: 1.5px solid var(--border-light);
+  border-radius: 28px;
+  padding: 22px 20px 18px;
+  box-shadow: var(--shadow-sub);
+  backdrop-filter: blur(10px);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  text-align: center;
+}
+
+.signature-unified-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+}
+
+.manager-title-row {
+  font-size: clamp(14px, 3.8vw, 15.5px);
+  color: var(--text-main);
+  font-weight: 700;
+  line-height: 1.6;
+}
+
+.eng-title-row {
+  direction: ltr;
+  font-size: 13px;
+  color: var(--text-muted);
+  font-weight: 600;
+  letter-spacing: 1px;
+  line-height: 1.4;
+}
+
+.bottom-sep {
+  width: 56px;
+  height: 1px;
+  background: rgba(89, 96, 112, 0.2);
+}
+
+footer {
+  text-align: center;
+  color: var(--text-soft);
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 1.8;
+}
+
+.toast-alert {
+  position: fixed;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%) translateY(100px);
+  background: #11141b;
+  color: white;
+  padding: 12px 22px;
+  border-radius: 20px;
+  transition: 0.35s ease;
+  z-index: 300;
+  font-weight: 700;
+  font-size: 13px;
+  max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.2);
+}
+.toast-alert.show {
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand-name,
+  .hero-card::after,
+  .flower-pill,
+  .hero-title,
+  .hero-subtitle,
+  .garden-flower-item {
+    animation: none !important;
+  }
+}
+
+@media (max-width: 480px) {
+  .stats-grid {
+    gap: 8px;
+  }
+  .stat-box {
+    border-radius: 18px;
+    padding: 14px 6px;
+  }
+  .garden-canvas {
+    min-height: 460px;
+  }
+  .flowers-area {
+    min-height: 340px;
+  }
+}
+</style>
+</head>
+<body>
+<div class="glow-bg a" id="glowA"></div>
+<div class="glow-bg b" id="glowB"></div>
+
+<main class="app-wrapper">
+  <!-- الشريط العلوي -->
+  <header class="top-header">
+    <span class="school-badge">منصة مدرسية</span>
+
+    <a href="#" class="brand-logo" aria-label="تستاهلون" onclick="event.preventDefault(); switchSection('home');">
+      <span class="brand-name">تستاهلون</span>
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="5.5" r="2.8" fill="#F3C869" />
+        <circle cx="18.1" cy="10" r="2.8" fill="#F3C869" />
+        <circle cx="15.8" cy="17.1" r="2.8" fill="#F3C869" />
+        <circle cx="8.2" cy="17.1" r="2.8" fill="#F3C869" />
+        <circle cx="5.9" cy="10" r="2.8" fill="#F3C869" />
+        <circle cx="12" cy="12" r="2.5" fill="#E5A93C" />
+      </svg>
+    </a>
+  </header>
+
+  <!-- البطاقة الترحيبية الرئيسية -->
+  <section class="hero-card" aria-label="المقدمة والإحصائيات">
+    <div class="pill-row">
+      <span class="flower-pill">
+        <span>كل كلمة شكر تزهر</span>
+      </span>
+    </div>
+
+    <h1 class="hero-title">
+      لأن <span class="hero-highlight">عطاءكم</span> يستحق الشكر وجهودكم تستحق <span class="hero-highlight">التقدير</span>
+    </h1>
+
+    <p class="hero-subtitle">
+      وثّقي وأرسلي عبارات الشكر والتقدير للطالبات وأولياء الأمور ومنسوبات المدرسة لتزهر في حديقة العطاء وتُحفظ في معرض البطاقات في منصتنا
+    </p>
+
+    <div class="stats-grid">
+      <div class="stat-box blue">
+        <span class="stat-number" id="messagesCount">4</span>
+        <span class="stat-label">رسالة مزروعة</span>
+      </div>
+      <div class="stat-box peach">
+        <span class="stat-number" id="appreciatedCount">4</span>
+        <span class="stat-label">المُحتفى بهم</span>
+      </div>
+      <div class="stat-box blue">
+        <span class="stat-number" id="categoriesCount">3</span>
+        <span class="stat-label">فئات</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- البطاقات التفاعلية للبوابات الثلاث -->
+  <section class="feature-stack" aria-label="الخدمات الرئيسية">
+    <article class="feature-card" onclick="playSound('click')">
+      <span class="step-watermark">01</span>
+      <div class="feature-content">
+        <h2 class="feature-title">بوابة التعبير والتوثيق</h2>
+        <p class="feature-desc">وثّقي وأرسلي عبارات الشكر والتقدير لتزهر في حديقة العطاء أو تُحفظ في معرض البطاقات</p>
+      </div>
+      <button type="button" class="btn btn-feature-blue" id="openFormBtn" onclick="event.stopPropagation(); switchSection('form')">
+        فتح نموذج الكتابة
+      </button>
+    </article>
+
+    <article class="feature-card" onclick="playSound('click')">
+      <span class="step-watermark">02</span>
+      <div class="feature-content">
+        <h2 class="feature-title">حديقة العطاء المزهرة</h2>
+        <p class="feature-desc">شاهدي رسائل الشكر والتقدير للطالبات وأولياء الأمور ومنسوبات المدرسة وهي تتحول إلى حديقة عطاء مزهرة</p>
+      </div>
+      <button type="button" class="btn btn-feature-blue" id="browseGardenBtn" onclick="event.stopPropagation(); switchSection('garden')">
+        استعراض الحديقة
+      </button>
+    </article>
+
+    <article class="feature-card" onclick="playSound('click')">
+      <span class="step-watermark">03</span>
+      <div class="feature-content">
+        <h2 class="feature-title">معرض بطاقات التقدير</h2>
+        <p class="feature-desc">استعرضي شهادات وبطاقات التقدير الموثقة للطالبات وأولياء الأمور ومنسوبات المدرسة</p>
+      </div>
+      <button type="button" class="btn btn-feature-blue" id="browseCardsBtn" onclick="event.stopPropagation(); switchSection('cardsList')">
+        استعراض البطاقات
+      </button>
+    </article>
+  </section>
+
+  <!-- 1. نموذج إرسال الرسالة -->
+  <section class="form-container" id="formPanel">
+    <div class="form-header-box">
+      <h2>إضافة رسالة أو بطاقة جديدة</h2>
+      <button type="button" class="close-panel-btn" onclick="switchSection('garden')">إغلاق النافذة</button>
+    </div>
+
+    <form id="thankYouForm">
+      <div class="input-group">
+        <label for="outputType">نوع المشاركة والوجهة المستهدفة:</label>
+        <select id="outputType" required>
+          <option value="garden">🌸 رسالة تفاعلية تُزهر في حديقة العطاء</option>
+          <option value="card">🏆 بطاقة تقدير رسمية معتمدة (تحفظ في المعرض)</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="senderName">1. اسم المرسل أو صفتك</label>
+        <input id="senderName" placeholder="مثال: إدارة المدرسة" required>
+      </div>
+
+      <div class="input-group">
+        <label for="targetCategory">2. الفئة المستهدفة</label>
+        <select id="targetCategory" required>
+          <option value="">اختر الفئة الكريمة...</option>
+          <option value="الطالبات">الطالبات</option>
+          <option value="أولياء الأمور">أولياء الأمور</option>
+          <option value="منسوبات المدرسة">منسوبات المدرسة</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="receiverName">3. اسم الشخص أو الجهة المستحقة للتقدير</label>
+        <input id="receiverName" placeholder="مثال: المعلمة الفاضلة" required>
+      </div>
+
+      <div class="input-group">
+        <label for="messageText">4. مداد الكلمات ومشاعر التقدير</label>
+        <textarea id="messageText" placeholder="اكتب عبارات الشكر والتقدير هنا..." maxlength="350" required></textarea>
+      </div>
+
+      <button class="action-btn" type="submit">انثري عبير شكرك في الحديقة </button>
+    </form>
+  </section>
+
+  <!-- 2. معرض بطاقات التقدير -->
+  <section class="all-cards-section" id="cardsListSection">
+    <div class="form-header-box">
+      <h2>معرض بطاقات التقدير الرسمية</h2>
+      <button type="button" class="close-panel-btn" onclick="switchSection('garden')">إغلاق المعرض</button>
+    </div>
+
+    <div class="cards-scroll-wrapper">
+      <div class="cards-grid-container" id="cardsGridContainer"></div>
+    </div>
+  </section>
+
+  <!-- 3. حديقة العطاء المزهرة -->
+  <section class="garden-canvas active-garden" id="garden">
+    <div class="garden-heading">حديقة العطاء المزهرة (انقر على أي رمز لاستعراض الرسالة)</div>
+
+    <div class="filter-wrapper">
+      <button type="button" class="filter-tab active" onclick="filterFlowers('الكل', this)">كافة الرسائل</button>
+      <button type="button" class="filter-tab" onclick="filterFlowers('الطالبات', this)">الطالبات</button>
+      <button type="button" class="filter-tab" onclick="filterFlowers('أولياء الأمور', this)">أولياء الأمور</button>
+      <button type="button" class="filter-tab" onclick="filterFlowers('منسوبات المدرسة', this)">منسوبات المدرسة</button>
+    </div>
+
+    <div class="flowers-area" id="flowersArea"></div>
+  </section>
+
+  <!-- التوقيع والحقوق مرتبان في أسفل الصفحة -->
+  <div class="page-bottom-block">
+    <section class="signature-unified-box">
+      <div class="manager-title-row">مديرة المدرسة: ميسه أبودريهم</div>
+      <div class="eng-title-row">ENG. NURA</div>
+    </section>
+
+    <div class="bottom-sep" aria-hidden="true"></div>
+
+    <footer>
+      جميع الحقوق محفوظة © 2026 منصة تستاهلون
+    </footer>
+  </div>
+</main>
+
+<!-- نافذة عرض الرسالة المنفردة من الحديقة -->
+<div class="modal-overlay" id="messageModal" onclick="closeModalOnOutside(event)">
+  <div class="modal-box">
+    <button type="button" class="close-modal-btn" onclick="closeModal()">×</button>
+    <h3 id="modalReceiverTitle" style="color:#154273; margin-bottom:12px;">إلى: المستلم</h3>
+    <p id="modalMessageBody" style="line-height:2.2; margin-bottom:15px; color:#1a2b3c;">نص الرسالة هنا...</p>
+    <p id="modalSenderFooter" style="color:#286fa4; font-weight:700; font-size:13px; margin-bottom:10px;"></p>
+    <div style="font-size: 13px; color: #154273; font-weight: 700; border-top: 1px dashed #d5e3f0; padding-top: 12px;">
+      مديرة المدرسة: ميسه أبودريهم
+    </div>
+  </div>
+</div>
+
+<div class="toast-alert" id="toastAlert"></div>
+
+<script>
+/* نظام توليد الأصوات التفاعلية (Web Audio API) لتنبيهات ناعمة ومخملية */
+function playSound(type) {
+  try {
+    const audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+    const osc = audioCtx.createOscillator();
+    const gainNode = audioCtx.createGain();
+
+    osc.connect(gainNode);
+    gainNode.connect(audioCtx.destination);
+
+    if (type === 'click') {
+      osc.frequency.setValueAtTime(580, audioCtx.currentTime);
+      gainNode.gain.setValueAtTime(0.03, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.15);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.15);
+    } else if (type === 'success') {
+      osc.frequency.setValueAtTime(440, audioCtx.currentTime);
+      osc.frequency.setValueAtTime(660, audioCtx.currentTime + 0.1);
+      gainNode.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gainNode.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + 0.3);
+      osc.start();
+      osc.stop(audioCtx.currentTime + 0.3);
+    }
+  } catch (e) {}
+}
+
+/* قاعدة البيانات المحلية المتكاملة */
+const initialGardenData = [
+  { sender: "إدارة المدرسة", receiver: "طالبات المدرسة المبدعات", category: "الطالبات", message: "شكراً لكنّ يا بنات الحرف والتميز، جهودكن المستمرة تضيء سماء مدرستنا بكل إيجابية.", type: "garden" },
+  { sender: "إدارة المدرسة", receiver: "أولياء الأمور الكرام", category: "أولياء الأمور", message: "تعاونكم الدائم ودعمكم المستمر للمسيرة التعليمية هو الركيزة الأساسية لنجاح بناتنا.", type: "card" },
+  { sender: "إدارة المدرسة", receiver: "منسوبات المدرسة العظيمات", category: "منسوبات المدرسة", message: "لكل معلمة وإدارية تبذل قلبها قبل جهدها... شكراً لأن عطاءكن لا ينضب.", type: "card" }
+];
+
+let gardenCards = [];
+try {
+  gardenCards = JSON.parse(localStorage.getItem("tastahloon_database_2026")) || initialGardenData;
+} catch (e) {
+  gardenCards = initialGardenData;
+}
+
+const flowersArea = document.getElementById("flowersArea");
+const cardsGridContainer = document.getElementById("cardsGridContainer");
+let activeCategory = "الكل";
+
+function persistDatabase() {
+  localStorage.setItem("tastahloon_database_2026", JSON.stringify(gardenCards));
+  updateStatsCounters();
+}
+
+function updateStatsCounters() {
+  const msgEl = document.getElementById("messagesCount");
+  const recEl = document.getElementById("appreciatedCount");
+  const catEl = document.getElementById("categoriesCount");
+
+  const offset = gardenCards.length === initialGardenData.length ? 1 : 0;
+  if (msgEl) msgEl.textContent = gardenCards.length + offset;
+  if (recEl) recEl.textContent = new Set(gardenCards.map(item => item.receiver.trim()).filter(Boolean)).size + offset;
+  if (catEl) catEl.textContent = new Set(gardenCards.map(item => item.category.trim()).filter(Boolean)).size || 3;
+}
+
+function switchSection(target) {
+  playSound('click');
+  const formPanel = document.getElementById("formPanel");
+  const cardsListSec = document.getElementById("cardsListSection");
+  const gardenSec = document.getElementById("garden");
+
+  formPanel.classList.remove("active-panel");
+  cardsListSec.classList.remove("active-section");
+  gardenSec.classList.remove("active-garden");
+
+  if (target === 'home') {
+    gardenSec.classList.add("active-garden");
+    renderGarden(activeCategory);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  } else if (target === 'form') {
+    formPanel.classList.add("active-panel");
+    formPanel.scrollIntoView({ behavior: "smooth" });
+  } else if (target === 'cardsList') {
+    renderAllCardsGrid();
+    cardsListSec.classList.add("active-section");
+    cardsListSec.scrollIntoView({ behavior: "smooth" });
+  } else if (target === 'garden') {
+    renderGarden(activeCategory);
+    gardenSec.classList.add("active-garden");
+    gardenSec.scrollIntoView({ behavior: "smooth" });
+  }
+}
+
+const whatsappIconsList = ['⭐', '🌸', '🦋', '🌟', '🌷', '🎁', '🌿', '🏆', '🌻', '💡', '💐', '🎖️'];
+
+/* تنبيهات بصرية ذكية: تغيير ألوان الإضاءة الخلفية حسب عدد الرسائل في الحديقة */
+function updateGardenDynamicLighting() {
+  const glowA = document.getElementById("glowA");
+  const glowB = document.getElementById("glowB");
+  if (!glowA || !glowB) return;
+
+  const count = gardenCards.length;
+  if (count % 2 === 0) {
+    glowA.style.background = "#d6f3e9";
+    glowB.style.background = "#fff3cf";
+  } else {
+    glowA.style.background = "#e0eefc";
+    glowB.style.background = "#e2f6ee";
+  }
+}
+
+function renderGarden(category = "الكل") {
+  updateGardenDynamicLighting();
+  flowersArea.innerHTML = "";
+  const filtered = (category === "الكل"
+    ? gardenCards.filter(item => !item.type || item.type === "garden" || item.type === "card")
+    : gardenCards.filter(item => item.category === category));
+
+  if (filtered.length === 0) {
+    flowersArea.innerHTML = '<p style="text-align:center; padding:50px; color:#596070;">لا توجد رسائل مزروعة في هذه الفئة حالياً...</p>';
+    return;
+  }
+
+  filtered.forEach((item, i) => {
+    const btn = document.createElement("button");
+    btn.className = "garden-flower-item";
+    btn.type = "button";
+    const index = gardenCards.indexOf(item);
+
+    btn.style.left = (10 + (i * 21) % 72) + "%";
+    btn.style.top = (14 + (i * 24) % 60) + "%";
+    btn.style.animationDelay = (i * 0.4) + "s";
+
+    const randomIcon = whatsappIconsList[index % whatsappIconsList.length];
+
+    btn.innerHTML = `
+      <span class="whatsapp-clean-icon">${randomIcon}</span>
+      <span class="receiver-badge-name">${item.receiver}</span>
+    `;
+
+    btn.addEventListener("click", () => {
+      playSound('click');
+      openMessageModal(index);
+    });
+    flowersArea.appendChild(btn);
+  });
+}
+
+function renderAllCardsGrid() {
+  cardsGridContainer.innerHTML = "";
+  const cardItems = gardenCards.filter(item => item.type === "card");
+
+  if (cardItems.length === 0) {
+    cardsGridContainer.innerHTML = '<p style="text-align:center; grid-column:1/-1; padding:30px; color:#596070;">لا توجد بطاقات تقدير رسمية مسجلة في قاعدة البيانات حتى الآن.</p>';
+    return;
+  }
+
+  cardItems.forEach((item) => {
+    const index = gardenCards.indexOf(item);
+    const cardWrapper = document.createElement("div");
+
+    const cardEl = document.createElement("div");
+    cardEl.className = "snap-appreciation-card";
+    cardEl.id = "snapCardElement-" + index;
+    cardEl.innerHTML = `
+      <div class="snap-card-header">
+        <div class="card-clean-green-title">شهادة شكر وتقدير</div>
+      </div>
+      <div class="snap-body-content">
+        <div class="snap-recipient">إلى: ${item.receiver}</div>
+        <div class="snap-message">"${item.message}"</div>
+      </div>
+      <div class="snap-card-footer">
+        <span class="snap-sender">الجهة المُهْدية: ${item.sender}</span>
+        <span class="snap-manager">مديرة المدرسة: ميسه أبودريهم</span>
+      </div>
+    `;
+
+    const actionDiv = document.createElement("div");
+    actionDiv.className = "card-action-wrap";
+    actionDiv.innerHTML = `<button type="button" class="download-card-btn" onclick="downloadSnapImage(${index})">حفظ البطاقة كصورة PNG 🖼️</button>`;
+
+    cardWrapper.appendChild(cardEl);
+    cardWrapper.appendChild(actionDiv);
+    cardsGridContainer.appendChild(cardWrapper);
+  });
+}
+
+function filterFlowers(category, btnElement) {
+  playSound('click');
+  activeCategory = category;
+  document.querySelectorAll('.filter-tab').forEach(t => t.classList.remove('active'));
+  btnElement.classList.add('active');
+  renderGarden(category);
+}
+
+function openMessageModal(index) {
+  const data = gardenCards[index];
+  document.getElementById("modalReceiverTitle").textContent = "إلى: " + data.receiver;
+  document.getElementById("modalMessageBody").textContent = "\"" + data.message + "\"";
+  document.getElementById("modalSenderFooter").textContent = "المُهْدي: " + data.sender + " (" + data.category + ")";
+  document.getElementById("messageModal").classList.add("active");
+}
+
+/* تنزيل البطاقة مباشرة كصورة PNG على الجوال */
+async function downloadSnapImage(index) {
+  playSound('click');
+  const cardNode = document.getElementById("snapCardElement-" + index);
+  if (!cardNode) return;
+
+  showToast("جاري تحميل البطاقة كصورة PNG...");
+
+  try {
+    await document.fonts.ready;
+
+    const canvas = await html2canvas(cardNode, {
+      scale: 3,
+      useCORS: true,
+      logging: false,
+      backgroundColor: '#ffffff'
+    });
+
+    const imageURL = canvas.toDataURL('image/png');
+    const downloadLink = document.createElement('a');
+    downloadLink.href = imageURL;
+    downloadLink.download = `بطاقة_تقدير_${gardenCards[index].receiver.replace(/\s+/g, '_')}.png`;
+    document.body.appendChild(downloadLink);
+    downloadLink.click();
+    document.body.removeChild(downloadLink);
+    showToast("تم حفظ البطاقة كصورة PNG بنجاح!");
+  } catch (error) {
+    showToast("حدث خطأ أثناء الحفظ، يرجى المحاولة لاحقاً.");
+  }
+}
+
+function closeModal() {
+  playSound('click');
+  document.getElementById("messageModal").classList.remove("active");
+}
+function closeModalOnOutside(e) {
+  if (e.target.id === "messageModal") closeModal();
+}
+
+function showToast(text) {
+  const toast = document.getElementById("toastAlert");
+  toast.textContent = text;
+  toast.classList.add("show");
+  setTimeout(() => { toast.classList.remove("show"); }, 3500);
+}
+
+document.getElementById("thankYouForm").addEventListener("submit", function(e) {
+  e.preventDefault();
+  const newEntry = {
+    sender: document.getElementById("senderName").value.trim(),
+    receiver: document.getElementById("receiverName").value.trim(),
+    category: document.getElementById("targetCategory").value,
+    message: document.getElementById("messageText").value.trim(),
+    type: document.getElementById("outputType").value
+  };
+
+  if (!newEntry.sender || !newEntry.receiver || !newEntry.message || !newEntry.category || !newEntry.type) {
+    showToast("يرجى تعبئة كافة الحقول المطلوبة بدقة");
+    return;
+  }
+
+  gardenCards.push(newEntry);
+  persistDatabase();
+  this.reset();
+
+  playSound('success');
+  showToast("تم حفظ رسالتك وتفتحت بها حديقة العطاء بنجاح!");
+
+  if (newEntry.type === 'card') {
+    switchSection('cardsList');
+  } else {
+    switchSection('garden');
+  }
+});
+
+updateStatsCounters();
+renderGarden("الكل");
+</script>
+</body>
+</html>
